@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+@theme {
+  --color-neon-blue: #00f3ff;
+  --color-neon-green: #39ff14;
+  --color-dark-bg: #0a0a0f;
+  --color-glass-bg: rgba(255, 255, 255, 0.03);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+  --color-glass-glow: rgba(0, 243, 255, 0.15);
+  
+  --font-sans: "Inter", system-ui, sans-serif;
+  
+  --animate-pulse-slow: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-[var(--color-dark-bg)] text-gray-100 font-sans antialiased min-h-screen overflow-x-hidden;
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.05), transparent 25%),
+      radial-gradient(circle at 85% 30%, rgba(57, 255, 20, 0.03), transparent 25%);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-[var(--color-glass-bg)] border border-[var(--color-glass-border)] rounded-2xl backdrop-blur-md shadow-lg overflow-hidden transition-all duration-300;
+  }
+  
+  .glass-card:hover {
+    box-shadow: 0 0 20px var(--color-glass-glow);
+    border-color: rgba(0, 243, 255, 0.3);
+  }
+
+  .neon-text-blue {
+    text-shadow: 0 0 10px rgba(0, 243, 255, 0.5);
+  }
+
+  .neon-text-green {
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+  }
+
+  .input-field {
+    @apply w-full bg-black/30 border border-gray-700/50 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-[var(--color-neon-blue)] focus:ring-1 focus:ring-[var(--color-neon-blue)] transition-all duration-200;
+  }
+  
+  .btn-primary {
+    @apply px-6 py-3 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-medium rounded-lg shadow-[0_0_15px_rgba(0,243,255,0.4)] hover:shadow-[0_0_25px_rgba(0,243,255,0.6)] transition-all duration-300;
+  }
+  
+  .btn-secondary {
+    @apply px-6 py-3 bg-gray-800/50 hover:bg-gray-700/80 border border-gray-600 text-white font-medium rounded-lg transition-all duration-300;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
